@@ -1,0 +1,28 @@
+{
+  "name": "kooptrust",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KoopTrust - cooperative operating platform. API + admin web (this package) and member mobile app (mobile/). Stellar integration on testnet.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "db:start": "node scripts/db.js start",
+    "db:stop": "node scripts/db.js stop",
+    "db:status": "node scripts/db.js status",
+    "db:reset": "node scripts/db.js reset",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "e2e:testnet": "node scripts/e2e-testnet.js",
+    "mobile:android": "cd mobile && npx react-native run-android",
+    "mobile:start": "cd mobile && npx react-native start",
+    "mobile:reverse": "adb reverse tcp:4100 tcp:4100 && adb reverse tcp:8081 tcp:8081",
+    "evidence:snapshot": "node scripts/snapshot-evidence.js",
+    "evidence:verify": "node scripts/verify-snapshot.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0",
+    "pg": "^8.23.1"
+  }
+}

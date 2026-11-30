@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kooptrust · Cooperative admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A3B2E'/%3E%3Cpath d='M16 6 8 9v7c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V9l-8-3Z' fill='none' stroke='%238DC63F' stroke-width='2'/%3E%3Cpath d='m12.5 16 2.5 2.5 4.5-5' fill='none' stroke='%23F3B13F' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="testnet-bar" role="status">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3B13F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.5v.01"/></svg>
+  <span><b>STELLAR TESTNET</b> · on-chain records and crypto payments use the Stellar test network · on/off-ramp provider is simulated</span>
+  <nav id="surface-nav" aria-label="Account"><span id="user-nav" style="display:contents"></span></nav>
+</div>
+<div id="app"><div class="boot">Loading Kooptrust…</div></div>
+<div id="overlay" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

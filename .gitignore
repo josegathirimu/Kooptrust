@@ -1,0 +1,12 @@
+node_modules/
+data/
+.env
+*.log
+
+# Planning documents kept out of the repository
+Cooperative_SaaS_Master_Build_Specification_Updated.docx
+Kooptrust_Screen_Design_Flow.docx
+Kooptrust.html
+
+# Local tool settings
+.claude/
