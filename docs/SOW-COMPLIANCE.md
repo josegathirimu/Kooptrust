@@ -1,6 +1,6 @@
 # SOW compliance - every commitment against what was built
 
-Checked on 30 November 2026 against the Statement of Work. "Met" means it was run and observed, not only coded.
+Checked on 30 November 2026 against the Statement of Work. The repository and video links were added on 1 December. "Met" means it was run and observed, not only coded.
 The Ambassador Chapter Lead makes the formal assessment in SOW section 6.2; this is the builder's self-check.
 
 ## Section 4.1 - Deliverables
@@ -25,7 +25,7 @@ The Ambassador Chapter Lead makes the formal assessment in SOW section 6.2; this
 | 3.4 | Architecture notes | Met | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | 3.5 | Test results | Met | [TEST-RESULTS.md](TEST-RESULTS.md) |
 | 3.6 | Sample testnet transaction references | Met | 15, in [TESTNET-SNAPSHOT.md](evidence/TESTNET-SNAPSHOT.md) |
-| 3.7 | Short demo video or live demonstration | **Action needed** | The video is made (5 min 11 s); the builder still has to upload it and add the link |
+| 3.7 | Short demo video or live demonstration | Met | [Demo video, 5 min 11 s](https://drive.google.com/file/d/1wn6j99mimxunCoJUlsGtCgpNJyM5I-XG/view?usp=sharing) |
 
 ## Section 4.2 - Work items
 
@@ -35,7 +35,7 @@ The Ambassador Chapter Lead makes the formal assessment in SOW section 6.2; this
 | 2. Record anchoring and verification | Hashing, anchoring, verification, change-detection tests | Met: `src/audit/`, `test/d1-anchoring.test.js` |
 | 3. Contribution and repayment workflow | Instructions, status, validation, ledger mapping | Met: `src/payments/`, `mobile/` |
 | 4. Reconciliation, duplicates, error handling | Duplicates, invalid references, failed or delayed, mismatches | Met: `src/payments/processor.js`, `test/d2-payments.test.js` |
-| 5. Testing, documentation, demonstration | Tests, guides, transaction evidence, screenshots, demo | Met, apart from publishing the video link above |
+| 5. Testing, documentation, demonstration | Tests, guides, transaction evidence, screenshots, demo | Met |
 
 ## Section 5.1 - Weekly outputs
 
@@ -44,7 +44,7 @@ The Ambassador Chapter Lead makes the formal assessment in SOW section 6.2; this
 | 1 | Testnet connection, documented proof format, first anchored proof | Met |
 | 2 | Proof and verification module; a trackable test payment | Met |
 | 3 | Payment-to-ledger mapping; success and failure cases; labelled mock ramp | Met |
-| 4 | Testnet MVP, evidence package, handover, limitations and follow-up list | Met, apart from publishing the video link above |
+| 4 | Testnet MVP, evidence package, handover, limitations and follow-up list | Met |
 
 The code was committed in one piece on 30 November and the evidence on 1 December, so the git history does not show week-by-week progress. The dated
 testnet transactions (22 and 30 November) are the independent record of when things were working.

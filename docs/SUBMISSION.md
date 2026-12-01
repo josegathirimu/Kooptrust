@@ -9,7 +9,7 @@
 | Chapter | Kenya |
 | Sprint | 1 November 2026 to 30 November 2026 |
 | Source repository | [github.com/josegathirimu/Kooptrust](https://github.com/josegathirimu/Kooptrust) |
-| Demo video (5 min 11 s, captioned, no sound) | Link to be added. The file is `KoopTrust-demo.mp4` in the evidence package |
+| Demo video (5 min 11 s, captioned, no sound) | [Watch on Google Drive](https://drive.google.com/file/d/1wn6j99mimxunCoJUlsGtCgpNJyM5I-XG/view?usp=sharing) (no sign-in needed) |
 | Network | **Stellar TESTNET only.** The test asset `KTUSD` has no value. No real money moved. |
 
 There are two sets of live testnet evidence:
@@ -53,7 +53,7 @@ protection and failure handling. All clearly labelled testnet-only.
 
 | Evidence (SOW 6.1) | Where |
 |---|---|
-| Demo video | See the top of this page |
+| Demo video | [Watch on Google Drive](https://drive.google.com/file/d/1wn6j99mimxunCoJUlsGtCgpNJyM5I-XG/view?usp=sharing). SHA-256 of the file: `de3f7f0ec0c8cf1421824bee3cd49387b2914441793acbc9a11f92de47537fde` |
 | Setup guide | [README.md](../README.md) - how to run the server, the tests, the live testnet run and the Android app |
 | Architecture note | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | Test results | [TEST-RESULTS.md](TEST-RESULTS.md) (47 server tests, 4 mobile tests), [EVIDENCE.md](EVIDENCE.md) (31 live testnet checks), [EVIDENCE-APP-RUN.md](EVIDENCE-APP-RUN.md) |
@@ -76,5 +76,5 @@ protection and failure handling. All clearly labelled testnet-only.
 2. Open [the mismatch screenshot](evidence/screenshots/d1-5-mismatch.png). Under *On-chain anchor*, the Merkle root is that same value; the record as edited no longer leads to it.
 3. Open [`350e2a42…`](https://stellar.expert/explorer/testnet/tx/350e2a4282f6759b0de962e3c74f6ba924acf9b74ecc3cdcf47c700757efe80d). Confirm 15.5813954 KTUSD was sent, with memo `S1QtWVVKSFFVREFCVg==` (base64 for `KT-YUJHQUDABV`).
 4. Open [the payment screen](evidence/screenshots/d2-6b-payment-mapped.png): the same transaction and reference, mapped to ledger entry UMJ-20261130-0013.
-5. Watch the video from 01:11 (record edited, verification fails) and from 02:46 (payment from the app).
+5. Watch [the video](https://drive.google.com/file/d/1wn6j99mimxunCoJUlsGtCgpNJyM5I-XG/view?usp=sharing) from 01:11 (record edited, verification fails) and from 02:46 (payment from the app).
 6. Read the first table in [LIMITATIONS.md](LIMITATIONS.md) for what is not included.

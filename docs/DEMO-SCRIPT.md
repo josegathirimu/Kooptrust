@@ -1,6 +1,6 @@
 # Demo video - recording script
 
-> **A captioned video already exists** (`KoopTrust-demo.mp4`, 5 min 11 s, in the evidence package). It was assembled
+> **A captioned video already exists**: [watch it on Google Drive](https://drive.google.com/file/d/1wn6j99mimxunCoJUlsGtCgpNJyM5I-XG/view?usp=sharing) (5 min 11 s). It was assembled
 > from the real screens on 30 November 2026; its timestamps are the ones in [SUBMISSION.md](SUBMISSION.md).
 > Use this script for a live demonstration, or to record a narrated version on a physical phone.
 
