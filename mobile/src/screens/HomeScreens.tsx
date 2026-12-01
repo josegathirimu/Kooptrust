@@ -4,7 +4,7 @@ import { Linking, Modal, Pressable, Share, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { api, type Home as HomeData, type Tx, type VerifyResult, type Payment } from '../lib/api';
 import { useSession } from '../session';
-import { Alert, Button, Card, Chip, ErrorState, Gap, H1, H2, Icon, KeyValue, LinkText, Loading, Mono, Muted, PAYMENT_LABEL, Row, Screen, Seal, T, TestnetChip, s } from '../components/ui';
+import { Alert, Button, Card, Chip, ErrorState, Gap, H1, H2, Icon, KeyValue, LinkText, Loading, Mono, Muted, PAYMENT_LABEL, Row, Screen, Seal, T, TestnetChip } from '../components/ui';
 import { c, dateTime, dayMonth, f, money, trimAsset } from '../theme';
 
 /** Load on focus, pull to refresh, keep the last good data on screen while refreshing. */
@@ -12,10 +12,10 @@ export function useLoad<D>(loader: () => Promise<D>, deps: unknown[] = []) {
   const [data, setData] = useState<D | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const load = useCallback(async (pull = false) => {
     if (pull) setRefreshing(true);
     try { setData(await loader()); setError(null); } catch (e: any) { setError(e.message); } finally { setRefreshing(false); }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
   useFocusEffect(useCallback(() => { load(); }, [load]));
   return { data, error, refreshing, reload: () => load(true), setData };
@@ -84,6 +84,7 @@ const SEAL_TEXT = {
   ANCHORED: 'This record was sealed on a public ledger. It cannot be changed without detection. Only a fingerprint of the record is stored there, never your name or details.',
   PENDING: 'Your transaction is safely recorded. Its fingerprint is waiting to be sealed on the public ledger, which usually takes under a minute.',
   FAILED: 'Your money is safe and your transaction is recorded. Only the public seal is delayed; the system keeps retrying.',
+  MISMATCH: 'What is stored now is different from what was sealed, so it was changed after it was recorded. Show this to your cooperative office or its auditor.',
 };
 const VERDICT: Record<string, ['ok' | 'warn' | 'err', string, string]> = {
   VERIFIED: ['ok', 'Verified', 'This record is genuine and has not been changed since it was sealed.'],
@@ -124,7 +125,7 @@ export function ReceiptScreen({ route }: any) {
         </View>
         {t.recordedBy && !t.recordedBy.startsWith('system') ? <Chip label={`Recorded by ${t.recordedBy}`} /> : null}
         <View style={{ borderTopWidth: 1, borderStyle: 'dashed', borderColor: '#C9D4CC' }} />
-        <Seal status={t.anchorStatus} anchoredAt={t.anchoredAt ? dateTime(t.anchoredAt) : null} onPress={() => setSheet(true)} />
+        <Seal status={verify?.status === 'MISMATCH' ? 'MISMATCH' : t.anchorStatus} anchoredAt={t.anchoredAt ? dateTime(t.anchoredAt) : null} onPress={() => setSheet(true)} />
         <Button small kind="primary" title="Verify this record" loading={busy} onPress={runVerify} />
       </Card>
 
@@ -151,7 +152,7 @@ export function ReceiptScreen({ route }: any) {
         <Pressable style={{ flex: 1, backgroundColor: 'rgba(16,33,27,0.5)', justifyContent: 'flex-end' }} onPress={() => setSheet(false)}>
           <Pressable style={{ backgroundColor: c.white, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 22, gap: 12 }} onPress={() => {}}>
             <H2>What does this seal mean?</H2>
-            <T>{SEAL_TEXT[t.anchorStatus] ?? SEAL_TEXT.PENDING}</T>
+            <T>{SEAL_TEXT[verify?.status === 'MISMATCH' ? 'MISMATCH' : t.anchorStatus] ?? SEAL_TEXT.PENDING}</T>
             <Row><TestnetChip /><Muted style={{ fontSize: 14, flex: 1 }}>Records are currently sealed on the Stellar test network.</Muted></Row>
             <Button title="Got it" onPress={() => setSheet(false)} />
           </Pressable>

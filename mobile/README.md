@@ -61,4 +61,5 @@ cd android && ./gradlew assembleDebug      # android/app/build/outputs/apk/debug
 ```bash
 npx tsc --noEmit        # type-check
 npm run lint
+npm test                # start-up screen and wallet code
 ```

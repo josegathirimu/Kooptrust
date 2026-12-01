@@ -1,6 +1,19 @@
 # Automated test results
 
-Run with `npm test` on 2026-11-22 (Node v24.11.1, PostgreSQL 17). Each test runs in its own database schema with a fake Stellar gateway, so no network is needed. The live-testnet run is in [EVIDENCE.md](EVIDENCE.md).
+| Suite | Last run | Result |
+|---|---|---|
+| Server (`npm test`) | 30 November 2026, in the project and again in a clean copy after `npm ci` | **47 of 47** passed |
+| Mobile (`cd mobile && npm test`) | 30 November 2026 | **4 of 4** passed |
+| Mobile type check and lint (`npx tsc --noEmit`, `npx eslint . --quiet`) | 30 November 2026 | no errors |
+| Live testnet (`npm run e2e:testnet`) | 22 November 2026 | **31 of 31** checks, see [EVIDENCE.md](EVIDENCE.md) |
+| Saved testnet transactions (`npm run evidence:verify`) | 30 November 2026 | **15 of 15** verified offline; a copy with one memo character changed is rejected |
+
+The mobile suite did not load before 30 November (a Jest configuration problem). It was repaired that day, and the
+app screens and the wallet code are now covered by it.
+
+## Server tests
+
+Output below is from 22 November 2026 (Node v24.11.1, PostgreSQL 17); the 30 November runs passed the same 47 tests. Each test runs in its own database schema with a fake Stellar gateway, so no network is needed. The live-testnet run is in [EVIDENCE.md](EVIDENCE.md).
 
 ```text
 ✔ canonical JSON is independent of key order and the hash is deterministic
@@ -58,4 +71,15 @@ Run with `npm test` on 2026-11-22 (Node v24.11.1, PostgreSQL 17). Each test runs
 ℹ skipped 0
 ℹ todo 0
 ℹ duration_ms 76716.0421
+```
+
+## Mobile tests
+
+```text
+√ a signed-out phone opens on the welcome screen
+√ wallet keys are created on the device and restore from the recovery key
+√ the wallet refuses to sign for any network other than Stellar testnet
+√ transaction bytes are encoded as standard base64
+
+Tests:       4 passed, 4 total
 ```

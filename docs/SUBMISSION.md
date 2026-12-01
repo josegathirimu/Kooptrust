@@ -8,14 +8,18 @@
 | Builder | Joy Wambui Githinji |
 | Chapter | Kenya |
 | Sprint | 1 November 2026 to 30 November 2026 |
-| Source repository | REPO_URL |
-| Demo video | VIDEO_URL |
+| Source repository | [github.com/josegathirimu/Kooptrust](https://github.com/josegathirimu/Kooptrust) |
+| Demo video (5 min 11 s, captioned, no sound) | Link to be added. The file is `KoopTrust-demo.mp4` in the evidence package |
 | Network | **Stellar TESTNET only.** The test asset `KTUSD` has no value. No real money moved. |
+
+There are two sets of live testnet evidence:
+
+- **Scripted run, 22 November** ([EVIDENCE.md](EVIDENCE.md)): 31 of 31 checks through the API, including a loan repayment, duplicate events and every failure case.
+- **App run, 30 November** ([EVIDENCE-APP-RUN.md](EVIDENCE-APP-RUN.md)): the same flows through the admin web and the Android member app (on an emulator). This is what the video and screenshots show.
 
 > **Before you open the links.** Stellar testnet is wiped from time to time. If an explorer link says
 > "not found", the network was reset; it does not mean the evidence was invented. A signed copy of every
-> transaction is kept in [evidence/TESTNET-SNAPSHOT.md](evidence/TESTNET-SNAPSHOT.md), and the screenshots below
-> were taken while the links were live.
+> transaction is kept in [evidence/TESTNET-SNAPSHOT.md](evidence/TESTNET-SNAPSHOT.md). All 15 were live on 30 November 2026.
 
 ## Deliverable 1 - Records sealed on Stellar, and changes detected
 
@@ -25,11 +29,11 @@ and no personal data on-chain.
 
 | Evidence (SOW 6.1) | Where | What to look for |
 |---|---|---|
-| Source code | REPO_URL, folder `src/audit/` | `canonical.js` (how a record is hashed), `merkle.js`, `anchor-service.js` (sending to Stellar), `verify.js` (the three checks) |
-| Testnet transaction | [Anchor tx `64bb362a…`](https://stellar.expert/explorer/testnet/tx/64bb362ae5fd4d02e32659f485b36248e5adceef9df9450cfb245a4137d7238f) | A successful transaction whose memo is a hash. It holds only a 32-byte fingerprint: no names, phone numbers or amounts |
-| Screenshots | [screenshots/](evidence/screenshots/) `d1-*.png` | A deposit marked *On-chain pending*, then *Anchored*; *Verify this record* with three green checks; the same record after it was edited in the database, now *Does not match* |
+| Source code | Repository, folder `src/audit/` | `canonical.js` (how a record is hashed), `merkle.js`, `anchor-service.js` (sending to Stellar), `verify.js` (the three checks) |
+| Testnet transactions | Anchor of 30 Nov: [`a295a625…`](https://stellar.expert/explorer/testnet/tx/a295a62509beb06ced827f01faa4e698afb56ea4b2adbbc3f3fdc050dfa4992e)<br>Anchor of 22 Nov: [`64bb362a…`](https://stellar.expert/explorer/testnet/tx/64bb362ae5fd4d02e32659f485b36248e5adceef9df9450cfb245a4137d7238f) | *Successful*, on *testnet*, memo type HASH. It holds only a 32-byte fingerprint: no names, phone numbers or amounts |
+| Screenshots | [1 Pending](evidence/screenshots/d1-1-pending.png) · [2 Anchored](evidence/screenshots/d1-2-anchored.png) · [3 Explorer](evidence/screenshots/d1-3-explorer.png) · [4 Verified](evidence/screenshots/d1-4-verified.png) · [5 Does not match](evidence/screenshots/d1-5-mismatch.png) · [6 Public page: Mismatch](evidence/screenshots/d1-6-public-mismatch.png) · [7 Restored](evidence/screenshots/d1-7-restored.png) | The same receipt, UMJ-20261130-0012, all the way through. In 5 the amount was edited in the database and all three checks fail |
 | Verification test results | [TEST-RESULTS.md](TEST-RESULTS.md) (tests marked TAMPER DETECTION and PRIVACY); [EVIDENCE.md](EVIDENCE.md), section *Deliverable 1* | 9 of 9 live testnet checks passed, including check 7 (edit detected) and check 9 (passes again once restored) |
-| Video | VIDEO_URL, 00:30-02:00 | The edit is made outside the app, and verification fails |
+| Video | 00:16-02:01 | The edit is made outside the app at 01:11; verification fails at 01:24 |
 
 ## Deliverable 2 - Test-asset payment mapped to the cooperative ledger
 
@@ -39,22 +43,23 @@ protection and failure handling. All clearly labelled testnet-only.
 
 | Evidence (SOW 6.1) | Where | What to look for |
 |---|---|---|
-| Demo recording | VIDEO_URL, 02:00-04:30 | A member pays a contribution from the mobile app; the status moves to *Confirming…* then *Payment received*; the receipt appears |
-| Testnet transaction references | [Contribution `dfa9f9bb…`](https://stellar.expert/explorer/testnet/tx/dfa9f9bb56c150f56551a6656e567e9d6a29740b9551d64d0a3dfb0b2d442d38), [Loan repayment `a00751d0…`](https://stellar.expert/explorer/testnet/tx/a00751d0967d3d6bc65a61da4aa4fa300916fa67701ae3adeb56435a5c056955) | The memo (`KT-…`) is the payment reference shown to the member; it is how the payment is matched to the ledger |
-| Application screenshots | [screenshots/](evidence/screenshots/) `d2-*.png` | Payment instructions (amount, fee, rate, expiry); the receipt; the admin *Payments log* showing the testnet hash next to the ledger entry |
-| Corresponding ledger entries | [EVIDENCE.md](EVIDENCE.md), section *Deliverable 2*, checks 6 and 9 | Receipt `UMJ-20261122-0009`: savings KSh 12,100 → 14,100. Receipt `UMJ-20261122-0010`: loan KSh 22,000 → 16,500 |
-| Duplicate and failure handling | [EVIDENCE.md](EVIDENCE.md), checks 7 and 10-17 | The same confirmation delivered 3 times is credited once. Underpaid, wrong asset, late, missing reference and rejected payments are not credited, and the member balance does not change |
+| Demo recording | Video, 02:01-04:58 | A member pays a contribution from the mobile app; *Confirming…* then *Payment received* (03:13); the receipt is verified (03:39) |
+| Testnet transaction references | Contribution from the app: [`350e2a42…`](https://stellar.expert/explorer/testnet/tx/350e2a4282f6759b0de962e3c74f6ba924acf9b74ecc3cdcf47c700757efe80d)<br>Contribution, scripted: [`dfa9f9bb…`](https://stellar.expert/explorer/testnet/tx/dfa9f9bb56c150f56551a6656e567e9d6a29740b9551d64d0a3dfb0b2d442d38)<br>Loan repayment, scripted: [`a00751d0…`](https://stellar.expert/explorer/testnet/tx/a00751d0967d3d6bc65a61da4aa4fa300916fa67701ae3adeb56435a5c056955) | The memo is the payment reference (`KT-…`) shown to the member. Stellar Expert displays it in base64: `S1QtWVVKSFFVREFCVg==` is `KT-YUJHQUDABV` |
+| Application screenshots | [Wallet](evidence/screenshots/d2-1-wallet.png) · [Quote](evidence/screenshots/d2-2-quote.png) · [Instructions](evidence/screenshots/d2-2b-instructions.png) · [Confirming](evidence/screenshots/d2-3-confirming.png) · [Received](evidence/screenshots/d2-4-received.png) · [Receipt verified](evidence/screenshots/d2-5b-receipt-verified.png) · [Payments log](evidence/screenshots/d2-6-payments-log.png) · [Payment mapped](evidence/screenshots/d2-6b-payment-mapped.png) · [Explorer](evidence/screenshots/d2-8-explorer.png) | Amount, fee, rate, expiry and reference; the testnet hash next to its ledger entry; TESTNET and SIMULATED labels |
+| Corresponding ledger entries | [Journal entry](evidence/screenshots/d2-6c-ledger-entry.png); [EVIDENCE.md](EVIDENCE.md), *Deliverable 2*, checks 6 and 9 | App run: UMJ-20261130-0013, KSh 2,000. Scripted run: UMJ-20261122-0009, savings KSh 12,100 → 14,100; UMJ-20261122-0010, loan KSh 22,000 → 16,500 |
+| Duplicate and failure handling | [EVIDENCE.md](EVIDENCE.md), checks 7 and 10-17; [2 duplicates ignored](evidence/screenshots/d2-6-payments-log.png) · [Wrong asset](evidence/screenshots/d2-7-exception-wrong-asset.png) · [Late](evidence/screenshots/d2-7b-exception-late.png) · [Underpaid](evidence/screenshots/d2-7c-underpaid-resolved.png); video 04:17-04:58 | The same confirmation delivered 3 times is credited once. Underpaid, wrong asset, late, missing reference and rejected payments are not credited, and the member balance does not change |
 
 ## Deliverable 3 - Demonstration and handover
 
 | Evidence (SOW 6.1) | Where |
 |---|---|
-| Demo video | VIDEO_URL |
+| Demo video | See the top of this page |
 | Setup guide | [README.md](../README.md) - how to run the server, the tests, the live testnet run and the Android app |
 | Architecture note | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| Test results | [TEST-RESULTS.md](TEST-RESULTS.md) (47 automated tests) and [EVIDENCE.md](EVIDENCE.md) (31 live testnet checks) |
+| Test results | [TEST-RESULTS.md](TEST-RESULTS.md) (47 server tests, 4 mobile tests), [EVIDENCE.md](EVIDENCE.md) (31 live testnet checks), [EVIDENCE-APP-RUN.md](EVIDENCE-APP-RUN.md) |
 | Known limitations | [LIMITATIONS.md](LIMITATIONS.md) - what is simulated, what is out of scope, the next phase |
 | Testnet snapshot | [evidence/TESTNET-SNAPSHOT.md](evidence/TESTNET-SNAPSHOT.md) - a signed copy of every cited transaction, checked offline with `npm run evidence:verify` |
+| SOW cross-check | [SOW-COMPLIANCE.md](SOW-COMPLIANCE.md) - every SOW commitment against what was built |
 
 ## What is simulated (as agreed in the SOW's out-of-scope list)
 
@@ -62,13 +67,14 @@ protection and failure handling. All clearly labelled testnet-only.
   simulation with a fixed rate per cooperative. It is labelled *SIMULATED* in the app, the database and this
   evidence. It sits behind a provider interface, so a licensed provider can replace it in a later phase.
 - **The test asset** `KTUSD` is issued by a KoopTrust testnet account and has no value.
-- Everything else (the ledger, sign-in, roles, keeping each cooperative's data separate, the wallet on the phone,
+- Everything else (the ledger, sign-in, roles, keeping each cooperative's data separate, the wallet in the app,
   the testnet transactions) is working software.
 
 ## Five-minute check for a reviewer
 
-1. Open the anchor transaction link in Deliverable 1. Confirm it is on **testnet**, successful, and the memo is a hash.
-2. Open the contribution transaction link in Deliverable 2. Confirm its memo starts with `KT-`.
-3. In [EVIDENCE.md](EVIDENCE.md), find that same `KT-` reference in check 4, and its ledger receipt in check 6.
-4. Watch the video from 00:30 (record edited → verification fails) and from 02:00 (payment from the phone).
-5. Read the first table in [LIMITATIONS.md](LIMITATIONS.md) for what is not included.
+1. Open [`a295a625…`](https://stellar.expert/explorer/testnet/tx/a295a62509beb06ced827f01faa4e698afb56ea4b2adbbc3f3fdc050dfa4992e). Confirm it says *testnet* and *Successful*, and choose **hex** next to the memo: it starts with `78b438c6`.
+2. Open [the mismatch screenshot](evidence/screenshots/d1-5-mismatch.png). Under *On-chain anchor*, the Merkle root is that same value; the record as edited no longer leads to it.
+3. Open [`350e2a42…`](https://stellar.expert/explorer/testnet/tx/350e2a4282f6759b0de962e3c74f6ba924acf9b74ecc3cdcf47c700757efe80d). Confirm 15.5813954 KTUSD was sent, with memo `S1QtWVVKSFFVREFCVg==` (base64 for `KT-YUJHQUDABV`).
+4. Open [the payment screen](evidence/screenshots/d2-6b-payment-mapped.png): the same transaction and reference, mapped to ledger entry UMJ-20261130-0013.
+5. Watch the video from 01:11 (record edited, verification fails) and from 02:46 (payment from the app).
+6. Read the first table in [LIMITATIONS.md](LIMITATIONS.md) for what is not included.

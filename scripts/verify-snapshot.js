@@ -4,7 +4,7 @@
 //   1. rebuilds the transaction from its signed envelope and recomputes its hash (must equal the saved hash);
 //   2. checks the source account's signature over that hash;
 //   3. checks the memo inside the envelope equals the memo shown in the evidence;
-//   4. for anchoring transactions, checks the memo hash equals the Merkle root quoted in docs/EVIDENCE.md.
+//   4. for anchoring transactions, checks the memo hash equals the Merkle root quoted in the evidence pages.
 // A hand-edited snapshot fails step 1 or 2, because nobody but the account holder can produce the signature.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +13,7 @@ import { config } from '../src/config.js';
 
 const file = process.argv[2] || path.join(config.root, 'docs', 'evidence', 'testnet-snapshot.json');
 const snap = JSON.parse(fs.readFileSync(file, 'utf8'));
-const evidence = fs.existsSync(path.join(config.root, 'docs', 'EVIDENCE.md')) ? fs.readFileSync(path.join(config.root, 'docs', 'EVIDENCE.md'), 'utf8') : '';
+const evidence = ['EVIDENCE.md', 'EVIDENCE-APP-RUN.md'].map((f) => path.join(config.root, 'docs', f)).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
 let bad = 0;
 // Signature bytes, across SDK versions (method, plain field, or a wrapper object with .value).
 const raw = (v) => (typeof v === 'function' ? raw(v()) : v && !(v instanceof Uint8Array) && v.value !== undefined ? raw(v.value) : v);
@@ -39,7 +39,7 @@ for (const t of snap.transactions) {
       const row = evidence.split('\n').find((l) => l.includes(t.hash));
       const quoted = row && row.match(/merkle root `([0-9a-f]{64})`/);
       t._root = root;
-      if (quoted && quoted[1] !== root) problems.push(`memo root ${root} differs from the root quoted in EVIDENCE.md (${quoted[1]})`);
+      if (quoted && quoted[1] !== root) problems.push(`memo root ${root} differs from the root quoted in the evidence pages (${quoted[1]})`);
     }
   }
   if (!t.successful) problems.push('Horizon reported the transaction as unsuccessful');

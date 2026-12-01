@@ -59,6 +59,7 @@ function seal(status, { mini = false, anchoredAt = null } = {}) {
     ANCHORED: ['anchored', ICON.shield, 'Verified record · Anchored', anchoredAt ? `Sealed ${dt(anchoredAt)}` : 'Sealed on Stellar testnet'],
     PENDING: ['pending', ICON.clock, 'On-chain pending', 'Usually sealed within a minute'],
     FAILED: ['failed', ICON.alert, 'Anchor failed · retrying', 'The entry is safe; only the seal is delayed'],
+    MISMATCH: ['failed', ICON.alert, 'Does not match its seal', 'Changed after it was sealed'],
   }[status] || ['pending', ICON.clock, 'On-chain pending', ''];
   if (mini) return `<span class="seal mini ${m[0]}">${m[1].replace(/width="20" height="20"/, 'width="14" height="14"')}${{ ANCHORED: 'Anchored', PENDING: 'Pending', FAILED: 'Failed' }[status] || 'Pending'}</span>`;
   return `<button class="seal ${m[0]}" data-act="explain-seal" data-status="${status}">${m[1]}<span>${m[2]}<small>${m[3]}</small></span></button>`;
@@ -244,7 +245,7 @@ async function vJournalEntry(id) {
   return shell('Finance · Journal', `
     <div class="page-head"><div><a href="#/admin/journal">← Journal</a><br><span class="eyebrow">A-27 · Journal entry</span><h1>${esc(t.receiptNo)} · ${esc(t.typeLabel)}</h1>
       <p>${dt(t.postedAt)} · ${esc(t.methodLabel)} · recorded by ${esc(t.recordedBy || '—')}${t.memberName ? ` for ${esc(t.memberName)}` : ''}</p></div>
-      <div class="row">${seal(t.anchorStatus, { anchoredAt: t.anchoredAt })}</div></div>
+      <div class="row">${seal(v?.status === 'MISMATCH' ? 'MISMATCH' : t.anchorStatus, { anchoredAt: t.anchoredAt })}</div></div>
     ${t.reverses ? `<div class="alert info">This entry reverses <a href="#/admin/journal/${t.reverses.id}">${esc(t.reverses.receiptNo)}</a>. Both entries are kept and each has its own seal.</div>` : ''}
     ${t.reversedBy ? `<div class="alert warn">Reversed by <a href="#/admin/journal/${t.reversedBy.id}">${esc(t.reversedBy.receiptNo)}</a>. Nothing was deleted.</div>` : ''}
     <div class="grid2">
@@ -451,7 +452,8 @@ const ACTS = {
   'explain-seal': async (d) => {
     const text = { ANCHORED: 'This record was sealed on a public ledger (the Stellar test network). It cannot be changed without detection. Only a fingerprint of the record is stored there, never a member’s name or details.',
       PENDING: 'The transaction is safely recorded. Its fingerprint is waiting to be sealed on the public ledger, which usually takes under a minute.',
-      FAILED: 'The transaction is recorded and the money is safe. Only the public seal is delayed; the system keeps retrying.' }[d.status];
+      FAILED: 'The transaction is recorded and the money is safe. Only the public seal is delayed; the system keeps retrying.',
+      MISMATCH: 'This record was sealed on the public ledger, but what is stored now is different from what was sealed. Someone changed it outside the application. Escalate to your auditor.' }[d.status];
     await dialog({ title: 'What does this seal mean?', body: `<p>${text}</p>`, confirm: 'Got it', cancel: null });
   },
   verify: (d, el) => busy(el, async () => { const v = ui.verify[d.id] = await api(`/admin/transactions/${d.id}/verify`); await render({ silent: true }); toast(v.status === 'VERIFIED' ? 'Verified against Stellar testnet.' : `Result: ${lower(v.status)}`, v.status === 'VERIFIED' ? 'ok' : 'err'); }),

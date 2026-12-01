@@ -10,3 +10,6 @@ Kooptrust.html
 
 # Local tool settings
 .claude/
+
+# Built submission package (video and zip are too large for git)
+evidence-package/

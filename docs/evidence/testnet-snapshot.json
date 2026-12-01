@@ -1,0 +1,492 @@
+{
+  "note": "Stellar TESTNET only. Test assets have no value. Copied verbatim from Horizon.",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "evidenceGeneratedAt": "2026-11-22T19:18:26.261Z",
+  "snapshotAt": "2026-11-30T11:13:09.169Z",
+  "transactions": [
+    {
+      "citedBy": [
+        "Deliverable 1 - cryptographic anchoring and verification - 3. Record hash is anchored on Stellar testnet and the transaction reference is stored"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/64bb362ae5fd4d02e32659f485b36248e5adceef9df9450cfb245a4137d7238f",
+      "hash": "64bb362ae5fd4d02e32659f485b36248e5adceef9df9450cfb245a4137d7238f",
+      "ledger": 5870272,
+      "created_at": "2026-11-22T19:16:41Z",
+      "successful": true,
+      "source_account": "GBAX6KABRW5CL37LHAG66BGDO3J5RQVIQSOIV33X7I2CHOC4N3MEAO2I",
+      "fee_charged": "100",
+      "memo_type": "hash",
+      "memo": "e8k4Lh6/LnsKptSO4tvbJqFmCvtfxhKQ+TXqaO+AmCc=",
+      "envelope_xdr": "AAAAAgAAAABBfygBjbol7+s4De8Ew3bT2MKohJyK73f6NCO4XG7YQAAAA+gAWY7GAAAADwAAAAEAAAAAAAAAAAAAAABrAz/OAAAAA3vJOC4evy57CqbUjuLb2yahZgr7X8YSkPk16mjvgJgnAAAAAQAAAAAAAAAKAAAAE2tvb3B0cnVzdC5hbmNob3IudjEAAAAAAQAAACB7yTguHr8uewqm1I7i29smoWYK+1/GEpD5Nepo74CYJwAAAAAAAAABXG7YQAAAAECkDY5sgdn36lAT93JbQn3FbyOD7AeRV+5l2PWlb93mOWoeHT94zTZ5xkFc8qGMRNa06gwulYf/pUdj//VCn04B",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAAKAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "manage_data",
+          "from": "GBAX6KABRW5CL37LHAG66BGDO3J5RQVIQSOIV33X7I2CHOC4N3MEAO2I",
+          "to": null,
+          "amount": null,
+          "asset": null,
+          "name": "kooptrust.anchor.v1",
+          "value": "e8k4Lh6/LnsKptSO4tvbJqFmCvtfxhKQ+TXqaO+AmCc="
+        }
+      ]
+    },
+    {
+      "citedBy": [
+        "Deliverable 2 - test-asset payment flow and reconciliation - 2. Wallet created on the device; server holds only the public key; trustline signed on the device"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ffda8cffcac41c9d9f0ca88057d903e2eae7827e85aadf1b2941e0228bfadab9",
+      "hash": "ffda8cffcac41c9d9f0ca88057d903e2eae7827e85aadf1b2941e0228bfadab9",
+      "ledger": 5870275,
+      "created_at": "2026-11-22T19:16:56Z",
+      "successful": true,
+      "source_account": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+      "fee_charged": "100",
+      "memo_type": "none",
+      "memo": null,
+      "envelope_xdr": "AAAAAgAAAABVD1bd3LJ84TJnIUa+CYjhDVUHL6Q20V8ONzz2W0Fd9wAAA+gAWZLCAAAAAQAAAAEAAAAAAAAAAAAAAABrAz/iAAAAAAAAAAEAAAAAAAAABgAAAAJLVFVTRAAAAAAAAAAAAAAACdAWLsDs6ZLv+UMMfraVoThw+82j49+yZSc99FMJtgh//////////wAAAAAAAAABW0Fd9wAAAECNLzP8W6tNv4Dmj7ifGdBbY0r+rKj1yBhs2fDI8S9ObCwC3wcgFyb+6KjD0vqy/xi8am+hxaIZbG/3X8CrlJsC",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAAGAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "change_trust",
+          "from": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+          "to": null,
+          "amount": null,
+          "asset": "KTUSD:GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "name": null,
+          "value": null
+        }
+      ]
+    },
+    {
+      "citedBy": [
+        "Deliverable 2 - test-asset payment flow and reconciliation - 3. MOCK on-ramp: local-currency leg simulated, test asset issued on testnet to the member wallet"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/495d457add13aa799d50747f286b9993e2e814dfcd36655df845773718e08a07",
+      "hash": "495d457add13aa799d50747f286b9993e2e814dfcd36655df845773718e08a07",
+      "ledger": 5870276,
+      "created_at": "2026-11-22T19:17:01Z",
+      "successful": true,
+      "source_account": "GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+      "fee_charged": "100",
+      "memo_type": "text",
+      "memo": "MOCK ONRAMP",
+      "envelope_xdr": "AAAAAgAAAAAJ0BYuwOzpku/5Qwx+tpWhOHD7zaPj37JlJz30Uwm2CAAAA+gAWY7EAAAABAAAAAEAAAAAAAAAAAAAAABrAz/lAAAAAQAAAAtNT0NLIE9OUkFNUAAAAAABAAAAAAAAAAEAAAAAVQ9W3dyyfOEyZyFGvgmI4Q1VBy+kNtFfDjc89ltBXfcAAAACS1RVU0QAAAAAAAAAAAAAAAnQFi7A7OmS7/lDDH62laE4cPvNo+PfsmUnPfRTCbYIAAAAAOcGl+AAAAAAAAAAAVMJtggAAABAWcSn6iKJXaUb7FQUOToNN02Qu3gRDwm8IKY2CyC3jAD4+fG8Po2dUiXff7upJm80JRhVyKsSWsyh4JKIIlfmCA==",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "payment",
+          "from": "GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "to": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+          "amount": "387.5968992",
+          "asset": "KTUSD:GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "name": null,
+          "value": null
+        }
+      ]
+    },
+    {
+      "citedBy": [
+        "Deliverable 2 - test-asset payment flow and reconciliation - 5. Status tracking: payment signed on the device and submitted -> \"Confirming\"",
+        "Deliverable 2 - test-asset payment flow and reconciliation - 6. Testnet confirmation is mapped to the correct ledger entry"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/dfa9f9bb56c150f56551a6656e567e9d6a29740b9551d64d0a3dfb0b2d442d38",
+      "hash": "dfa9f9bb56c150f56551a6656e567e9d6a29740b9551d64d0a3dfb0b2d442d38",
+      "ledger": 5870277,
+      "created_at": "2026-11-22T19:17:06Z",
+      "successful": true,
+      "source_account": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+      "fee_charged": "100",
+      "memo_type": "text",
+      "memo": "KT-DHBAWYCGQT",
+      "envelope_xdr": "AAAAAgAAAABVD1bd3LJ84TJnIUa+CYjhDVUHL6Q20V8ONzz2W0Fd9wAAA+gAWZLCAAAAAgAAAAEAAAAAAAAAAAAAAABrAz/rAAAAAQAAAA1LVC1ESEJBV1lDR1FUAAAAAAAAAQAAAAAAAAABAAAAAN8K5CwIdTXFDtEEOi9/wB6vatqsxeHzZ6EB6nDkdg4DAAAAAktUVVNEAAAAAAAAAAAAAAAJ0BYuwOzpku/5Qwx+tpWhOHD7zaPj37JlJz30Uwm2CAAAAAAJSYhCAAAAAAAAAAFbQV33AAAAQNHBd+ACOqVEFaPSyqPAEEDdbxD78rQdq0jLnCPKg9BJPhvZlv5ZcHE7bB0mzbdYiDnQk4yaex9QoZJ7G4ldHQg=",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "payment",
+          "from": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+          "to": "GDPQVZBMBB2TLRIO2ECDUL37YAPK62W2VTC6D43HUEA6U4HEOYHAHS32",
+          "amount": "15.5813954",
+          "asset": "KTUSD:GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "name": null,
+          "value": null
+        }
+      ]
+    },
+    {
+      "citedBy": [
+        "Deliverable 2 - test-asset payment flow and reconciliation - 8. The payment's ledger entry is itself anchored, and the member can verify it from the app"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/710b29ae04292a37d47b41ecf67e8fc5b4df3cc8aab653c54da2aa673583a6c7",
+      "hash": "710b29ae04292a37d47b41ecf67e8fc5b4df3cc8aab653c54da2aa673583a6c7",
+      "ledger": 5870281,
+      "created_at": "2026-11-22T19:17:26Z",
+      "successful": true,
+      "source_account": "GBAX6KABRW5CL37LHAG66BGDO3J5RQVIQSOIV33X7I2CHOC4N3MEAO2I",
+      "fee_charged": "100",
+      "memo_type": "hash",
+      "memo": "4u6jR6fe+JMrVw2jce4pvMdFK7P8TAhYgSysgfbLNRg=",
+      "envelope_xdr": "AAAAAgAAAABBfygBjbol7+s4De8Ew3bT2MKohJyK73f6NCO4XG7YQAAAA+gAWY7GAAAAEAAAAAEAAAAAAAAAAAAAAABrAz//AAAAA+Luo0en3viTK1cNo3HuKbzHRSuz/EwIWIEsrIH2yzUYAAAAAQAAAAAAAAAKAAAAE2tvb3B0cnVzdC5hbmNob3IudjEAAAAAAQAAACDi7qNHp974kytXDaNx7im8x0Urs/xMCFiBLKyB9ss1GAAAAAAAAAABXG7YQAAAAEAf6VImKO97P9YnDnQ+Thafs88humqHfNrj+7rel/8pNXMPAuiE9+qI2hFpqSoj2rpTd9kPZDxlpEZu03X9r/UP",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAAKAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "manage_data",
+          "from": "GBAX6KABRW5CL37LHAG66BGDO3J5RQVIQSOIV33X7I2CHOC4N3MEAO2I",
+          "to": null,
+          "amount": null,
+          "asset": null,
+          "name": "kooptrust.anchor.v1",
+          "value": "4u6jR6fe+JMrVw2jce4pvMdFK7P8TAhYgSysgfbLNRg="
+        }
+      ]
+    },
+    {
+      "citedBy": [
+        "Deliverable 2 - test-asset payment flow and reconciliation - 9. Loan repayment with the test asset reduces the loan balance by exactly the amount paid"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a00751d0967d3d6bc65a61da4aa4fa300916fa67701ae3adeb56435a5c056955",
+      "hash": "a00751d0967d3d6bc65a61da4aa4fa300916fa67701ae3adeb56435a5c056955",
+      "ledger": 5870282,
+      "created_at": "2026-11-22T19:17:31Z",
+      "successful": true,
+      "source_account": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+      "fee_charged": "100",
+      "memo_type": "text",
+      "memo": "KT-F8BUWG4GP7",
+      "envelope_xdr": "AAAAAgAAAABVD1bd3LJ84TJnIUa+CYjhDVUHL6Q20V8ONzz2W0Fd9wAAA+gAWZLCAAAAAwAAAAEAAAAAAAAAAAAAAABrA0AEAAAAAQAAAA1LVC1GOEJVV0c0R1A3AAAAAAAAAQAAAAAAAAABAAAAAN8K5CwIdTXFDtEEOi9/wB6vatqsxeHzZ6EB6nDkdg4DAAAAAktUVVNEAAAAAAAAAAAAAAAJ0BYuwOzpku/5Qwx+tpWhOHD7zaPj37JlJz30Uwm2CAAAAAAZdYOHAAAAAAAAAAFbQV33AAAAQMHAcTGCW4i2HFlIVblr+d7UlDKLwznU7UIxuZxD0Nv8ovqUC6cVVTsqzSNqweNZuZZTaTL9xXgCeENwZr/QIgg=",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "payment",
+          "from": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+          "to": "GDPQVZBMBB2TLRIO2ECDUL37YAPK62W2VTC6D43HUEA6U4HEOYHAHS32",
+          "amount": "42.7131783",
+          "asset": "KTUSD:GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "name": null,
+          "value": null
+        }
+      ]
+    },
+    {
+      "citedBy": [
+        "Deliverable 2 - test-asset payment flow and reconciliation - 10. FAILURE STATE: underpayment is parked as an exception and NOT credited"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/dd05712f533e07fd9611fcf45d204934ad9474778150aa99655409c45e4780f8",
+      "hash": "dd05712f533e07fd9611fcf45d204934ad9474778150aa99655409c45e4780f8",
+      "ledger": 5870284,
+      "created_at": "2026-11-22T19:17:41Z",
+      "successful": true,
+      "source_account": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+      "fee_charged": "100",
+      "memo_type": "text",
+      "memo": "KT-VPFP7U9PB7",
+      "envelope_xdr": "AAAAAgAAAABVD1bd3LJ84TJnIUa+CYjhDVUHL6Q20V8ONzz2W0Fd9wAAA+gAWZLCAAAABAAAAAEAAAAAAAAAAAAAAABrA0APAAAAAQAAAA1LVC1WUEZQN1U5UEI3AAAAAAAAAQAAAAAAAAABAAAAAN8K5CwIdTXFDtEEOi9/wB6vatqsxeHzZ6EB6nDkdg4DAAAAAktUVVNEAAAAAAAAAAAAAAAJ0BYuwOzpku/5Qwx+tpWhOHD7zaPj37JlJz30Uwm2CAAAAAAFkoT0AAAAAAAAAAFbQV33AAAAQJc3Y2uy0QzdQT29sFpfCOB0H+TNc3kH4FmVWrwLnYzgNuxJD0RZ7cUKnq9C1gSR7/TjVBxEYhWbqzWN0Z/ZdQI=",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "payment",
+          "from": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+          "to": "GDPQVZBMBB2TLRIO2ECDUL37YAPK62W2VTC6D43HUEA6U4HEOYHAHS32",
+          "amount": "9.3488372",
+          "asset": "KTUSD:GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "name": null,
+          "value": null
+        }
+      ]
+    },
+    {
+      "citedBy": [
+        "Deliverable 2 - test-asset payment flow and reconciliation - 12. FAILURE STATE: wrong asset (testnet XLM) is rejected and not credited"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0ac50b35e2ed9dcf1b7ecd942193fc9844c431a2b30118220eb0922c2699045c",
+      "hash": "0ac50b35e2ed9dcf1b7ecd942193fc9844c431a2b30118220eb0922c2699045c",
+      "ledger": 5870287,
+      "created_at": "2026-11-22T19:17:56Z",
+      "successful": true,
+      "source_account": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+      "fee_charged": "100",
+      "memo_type": "text",
+      "memo": "KT-F39LS3WXL8",
+      "envelope_xdr": "AAAAAgAAAABVD1bd3LJ84TJnIUa+CYjhDVUHL6Q20V8ONzz2W0Fd9wAAA+gAWZLCAAAABQAAAAEAAAAAAAAAAAAAAABrA0AaAAAAAQAAAA1LVC1GMzlMUzNXWEw4AAAAAAAAAQAAAAAAAAABAAAAAN8K5CwIdTXFDtEEOi9/wB6vatqsxeHzZ6EB6nDkdg4DAAAAAAAAAAAC+vCAAAAAAAAAAAFbQV33AAAAQK7hg442pd/zLlREbczukExPbmVlWSY/fU4Kn+J0TMn0PBAwrPplORWMu0UhKpBeEgHXhecsaa0Ar35Q7kBKrQg=",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "payment",
+          "from": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+          "to": "GDPQVZBMBB2TLRIO2ECDUL37YAPK62W2VTC6D43HUEA6U4HEOYHAHS32",
+          "amount": "5.0000000",
+          "asset": "XLM",
+          "name": null,
+          "value": null
+        }
+      ]
+    },
+    {
+      "citedBy": [
+        "Deliverable 2 - test-asset payment flow and reconciliation - 13. FAILURE STATE: quote expires unpaid (EXPIRED); a payment sent afterwards is flagged LATE and not credited"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/e9a13b42f6357447c2b3c14bc973aba1b9120aef9cf07ce6b3ac3d2a514ad447",
+      "hash": "e9a13b42f6357447c2b3c14bc973aba1b9120aef9cf07ce6b3ac3d2a514ad447",
+      "ledger": 5870289,
+      "created_at": "2026-11-22T19:18:06Z",
+      "successful": true,
+      "source_account": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+      "fee_charged": "100",
+      "memo_type": "text",
+      "memo": "KT-63JUK3H8KY",
+      "envelope_xdr": "AAAAAgAAAABVD1bd3LJ84TJnIUa+CYjhDVUHL6Q20V8ONzz2W0Fd9wAAA+gAWZLCAAAABgAAAAEAAAAAAAAAAAAAAABrA0AoAAAAAQAAAA1LVC02M0pVSzNIOEtZAAAAAAAAAQAAAAAAAAABAAAAAN8K5CwIdTXFDtEEOi9/wB6vatqsxeHzZ6EB6nDkdg4DAAAAAktUVVNEAAAAAAAAAAAAAAAJ0BYuwOzpku/5Qwx+tpWhOHD7zaPj37JlJz30Uwm2CAAAAAAJSYhCAAAAAAAAAAFbQV33AAAAQGXKa9TwDGwtFrEib/tR0OAU+8peI9130LPN8ClqTyGp16qKUXbgS/uwACZo2/WFrPHvbIqFC9FK4VapVGozDQ4=",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "payment",
+          "from": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+          "to": "GDPQVZBMBB2TLRIO2ECDUL37YAPK62W2VTC6D43HUEA6U4HEOYHAHS32",
+          "amount": "15.5813954",
+          "asset": "KTUSD:GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "name": null,
+          "value": null
+        }
+      ]
+    },
+    {
+      "citedBy": [
+        "Deliverable 2 - test-asset payment flow and reconciliation - 14. FAILURE STATE: a payment without a reference is recorded as UNMATCHED and credited to nobody"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b946929762f432b0558f095b5706e1ebf6997c2d824050a3cc0c3712e933ab34",
+      "hash": "b946929762f432b0558f095b5706e1ebf6997c2d824050a3cc0c3712e933ab34",
+      "ledger": 5870291,
+      "created_at": "2026-11-22T19:18:16Z",
+      "successful": true,
+      "source_account": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+      "fee_charged": "100",
+      "memo_type": "none",
+      "memo": null,
+      "envelope_xdr": "AAAAAgAAAABVD1bd3LJ84TJnIUa+CYjhDVUHL6Q20V8ONzz2W0Fd9wAAA+gAWZLCAAAABwAAAAEAAAAAAAAAAAAAAABrA0AyAAAAAAAAAAEAAAAAAAAAAQAAAADfCuQsCHU1xQ7RBDovf8Aer2rarMXh82ehAepw5HYOAwAAAAJLVFVTRAAAAAAAAAAAAAAACdAWLsDs6ZLv+UMMfraVoThw+82j49+yZSc99FMJtggAAAAAAJiWgAAAAAAAAAABW0Fd9wAAAEAacSFrz193s/eGc0ib+pFm/2nSNi1iuxKDzfL4KVnR7LspBdt/JL0NgLboMOvB2FbBVN757iAxvUTt863Wfo8K",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "payment",
+          "from": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+          "to": "GDPQVZBMBB2TLRIO2ECDUL37YAPK62W2VTC6D43HUEA6U4HEOYHAHS32",
+          "amount": "1.0000000",
+          "asset": "KTUSD:GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "name": null,
+          "value": null
+        }
+      ]
+    },
+    {
+      "citedBy": [
+        "App run, Deliverable 1 - 2. Treasurer anchors the pending record on Stellar testnet"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a295a62509beb06ced827f01faa4e698afb56ea4b2adbbc3f3fdc050dfa4992e",
+      "hash": "a295a62509beb06ced827f01faa4e698afb56ea4b2adbbc3f3fdc050dfa4992e",
+      "ledger": 6002406,
+      "created_at": "2026-11-30T10:47:55Z",
+      "successful": true,
+      "source_account": "GBAX6KABRW5CL37LHAG66BGDO3J5RQVIQSOIV33X7I2CHOC4N3MEAO2I",
+      "fee_charged": "100",
+      "memo_type": "hash",
+      "memo": "eLQ4xqfEe9wAZgrjUM6EjC8vYv25Vy3aHiXE+9D2dus=",
+      "envelope_xdr": "AAAAAgAAAABBfygBjbol7+s4De8Ew3bT2MKohJyK73f6NCO4XG7YQAAAA+gAWY7GAAAAEgAAAAEAAAAAAAAAAAAAAABrDVSQAAAAA3i0OManxHvcAGYK41DOhIwvL2L9uVct2h4lxPvQ9nbrAAAAAQAAAAAAAAAKAAAAE2tvb3B0cnVzdC5hbmNob3IudjEAAAAAAQAAACB4tDjGp8R73ABmCuNQzoSMLy9i/blXLdoeJcT70PZ26wAAAAAAAAABXG7YQAAAAECUu4v3ypiSfYALwkHGzMbPJBOkcNsvsk63dCOEZKZQnFKZftublaaLfwUZ2RcY4r4q1Bp9Jg79GtbuKJDWalcE",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAAKAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "manage_data",
+          "from": "GBAX6KABRW5CL37LHAG66BGDO3J5RQVIQSOIV33X7I2CHOC4N3MEAO2I",
+          "to": null,
+          "amount": null,
+          "asset": null,
+          "name": "kooptrust.anchor.v1",
+          "value": "eLQ4xqfEe9wAZgrjUM6EjC8vYv25Vy3aHiXE+9D2dus="
+        }
+      ]
+    },
+    {
+      "citedBy": [
+        "App run, Deliverable 2 - 1. The wallet is created in the app; the app signs the trustline for the test asset"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0d9faa2c3904862421cfd765302fef3240ef8e4dffdbeba52624db9e296fe331",
+      "hash": "0d9faa2c3904862421cfd765302fef3240ef8e4dffdbeba52624db9e296fe331",
+      "ledger": 6002508,
+      "created_at": "2026-11-30T10:56:25Z",
+      "successful": true,
+      "source_account": "GDOKBWTDK47YBVQJ3VYBKD4K23WGLJ56FQM6KXMQXWHMNPH7F64NAYOI",
+      "fee_charged": "100",
+      "memo_type": "none",
+      "memo": null,
+      "envelope_xdr": "AAAAAgAAAADcoNpjVz+A1gndcBUPitbsZae+LBnlXZC9jsa8/y+40AAAA+gAW5dKAAAAAQAAAAEAAAAAAAAAAAAAAABrDVaQAAAAAAAAAAEAAAAAAAAABgAAAAJLVFVTRAAAAAAAAAAAAAAACdAWLsDs6ZLv+UMMfraVoThw+82j49+yZSc99FMJtgh//////////wAAAAAAAAAB/y+40AAAAED86ZrmBG3qLf0SNmVnN28SnqDgEMSsnmRpW6wN+x64iai6cXxsd08G3g6kQ7DhZ0mtADvqst4QltJeZz2YYhQB",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAAGAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "change_trust",
+          "from": "GDOKBWTDK47YBVQJ3VYBKD4K23WGLJ56FQM6KXMQXWHMNPH7F64NAYOI",
+          "to": null,
+          "amount": null,
+          "asset": "KTUSD:GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "name": null,
+          "value": null
+        }
+      ]
+    },
+    {
+      "citedBy": [
+        "App run, Deliverable 2 - 2. SIMULATED on-ramp: no money moves; the test asset is issued on testnet"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b566ded2695e1807a249b7ab84911bad3270b0dea0509c1caacb8a91a414d5b0",
+      "hash": "b566ded2695e1807a249b7ab84911bad3270b0dea0509c1caacb8a91a414d5b0",
+      "ledger": 6002514,
+      "created_at": "2026-11-30T10:56:55Z",
+      "successful": true,
+      "source_account": "GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+      "fee_charged": "100",
+      "memo_type": "text",
+      "memo": "MOCK ONRAMP",
+      "envelope_xdr": "AAAAAgAAAAAJ0BYuwOzpku/5Qwx+tpWhOHD7zaPj37JlJz30Uwm2CAAAA+gAWY7EAAAABQAAAAEAAAAAAAAAAAAAAABrDVatAAAAAQAAAAtNT0NLIE9OUkFNUAAAAAABAAAAAAAAAAEAAAAA3KDaY1c/gNYJ3XAVD4rW7GWnviwZ5V2QvY7GvP8vuNAAAAACS1RVU0QAAAAAAAAAAAAAAAnQFi7A7OmS7/lDDH62laE4cPvNo+PfsmUnPfRTCbYIAAAAABcaQmMAAAAAAAAAAVMJtggAAABALHa7RrghRQx7rmMN4akE3hjTQRIDyln4wPM2+jFE5nPiwmp9RHd8SBRcledQS2fLnWYIM9k3LTV7HiKtrSu0AA==",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "payment",
+          "from": "GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "to": "GDOKBWTDK47YBVQJ3VYBKD4K23WGLJ56FQM6KXMQXWHMNPH7F64NAYOI",
+          "amount": "38.7596899",
+          "asset": "KTUSD:GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "name": null,
+          "value": null
+        }
+      ]
+    },
+    {
+      "citedBy": [
+        "App run, Deliverable 2 - 4. Signed in the app and submitted; status goes *Confirming…* then *Payment received*"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/350e2a4282f6759b0de962e3c74f6ba924acf9b74ecc3cdcf47c700757efe80d",
+      "hash": "350e2a4282f6759b0de962e3c74f6ba924acf9b74ecc3cdcf47c700757efe80d",
+      "ledger": 6002539,
+      "created_at": "2026-11-30T10:59:00Z",
+      "successful": true,
+      "source_account": "GDOKBWTDK47YBVQJ3VYBKD4K23WGLJ56FQM6KXMQXWHMNPH7F64NAYOI",
+      "fee_charged": "100",
+      "memo_type": "text",
+      "memo": "KT-YUJHQUDABV",
+      "envelope_xdr": "AAAAAgAAAADcoNpjVz+A1gndcBUPitbsZae+LBnlXZC9jsa8/y+40AAAA+gAW5dKAAAAAgAAAAEAAAAAAAAAAAAAAABrDVctAAAAAQAAAA1LVC1ZVUpIUVVEQUJWAAAAAAAAAQAAAAAAAAABAAAAAN8K5CwIdTXFDtEEOi9/wB6vatqsxeHzZ6EB6nDkdg4DAAAAAktUVVNEAAAAAAAAAAAAAAAJ0BYuwOzpku/5Qwx+tpWhOHD7zaPj37JlJz30Uwm2CAAAAAAJSYhCAAAAAAAAAAH/L7jQAAAAQAlrgzlFgluGE7xaZhqF48y8aBABLnfJ6bQ4etkGdaXt2whV48x0xplHrLpoV43aksiSBNfaiiriH1oW6l5hLQ8=",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "payment",
+          "from": "GDOKBWTDK47YBVQJ3VYBKD4K23WGLJ56FQM6KXMQXWHMNPH7F64NAYOI",
+          "to": "GDPQVZBMBB2TLRIO2ECDUL37YAPK62W2VTC6D43HUEA6U4HEOYHAHS32",
+          "amount": "15.5813954",
+          "asset": "KTUSD:GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "name": null,
+          "value": null
+        }
+      ]
+    },
+    {
+      "citedBy": [
+        "App run, Deliverable 2 - 6. That ledger entry is itself sealed, and the member verifies it in the app"
+      ],
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8bf57a954ad72a1d098e3f69690eb8025e8af2bb4f57c86549e3a0e368076ba5",
+      "hash": "8bf57a954ad72a1d098e3f69690eb8025e8af2bb4f57c86549e3a0e368076ba5",
+      "ledger": 6002541,
+      "created_at": "2026-11-30T10:59:10Z",
+      "successful": true,
+      "source_account": "GBAX6KABRW5CL37LHAG66BGDO3J5RQVIQSOIV33X7I2CHOC4N3MEAO2I",
+      "fee_charged": "100",
+      "memo_type": "hash",
+      "memo": "AQIW9VI2s+UDpiVhcpz8d9Y/1KWpAve1uBOvl/xWeiU=",
+      "envelope_xdr": "AAAAAgAAAABBfygBjbol7+s4De8Ew3bT2MKohJyK73f6NCO4XG7YQAAAA+gAWY7GAAAAEwAAAAEAAAAAAAAAAAAAAABrDVc0AAAAAwECFvVSNrPlA6YlYXKc/HfWP9SlqQL3tbgTr5f8VnolAAAAAQAAAAAAAAAKAAAAE2tvb3B0cnVzdC5hbmNob3IudjEAAAAAAQAAACABAhb1Ujaz5QOmJWFynPx31j/UpakC97W4E6+X/FZ6JQAAAAAAAAABXG7YQAAAAECe7R4NItRXhmQiskBoTPhtgbgSykQFEDQvYEcIneyWpt3eGYbiPzg5QBkPhbWj8gfMcjHGtMTwCF14QXpB0W8G",
+      "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAAKAAAAAAAAAAA=",
+      "operations": [
+        {
+          "type": "manage_data",
+          "from": "GBAX6KABRW5CL37LHAG66BGDO3J5RQVIQSOIV33X7I2CHOC4N3MEAO2I",
+          "to": null,
+          "amount": null,
+          "asset": null,
+          "name": "kooptrust.anchor.v1",
+          "value": "AQIW9VI2s+UDpiVhcpz8d9Y/1KWpAve1uBOvl/xWeiU="
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "accounts": [
+    {
+      "id": "GDPQVZBMBB2TLRIO2ECDUL37YAPK62W2VTC6D43HUEA6U4HEOYHAHS32",
+      "explorer": "https://stellar.expert/explorer/testnet/account/GDPQVZBMBB2TLRIO2ECDUL37YAPK62W2VTC6D43HUEA6U4HEOYHAHS32",
+      "exists": true,
+      "balances": [
+        {
+          "asset": "KTUSD:GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "balance": "99.8062017"
+        },
+        {
+          "asset": "XLM",
+          "balance": "10004.9999900"
+        }
+      ],
+      "data": {}
+    },
+    {
+      "id": "GBAX6KABRW5CL37LHAG66BGDO3J5RQVIQSOIV33X7I2CHOC4N3MEAO2I",
+      "explorer": "https://stellar.expert/explorer/testnet/account/GBAX6KABRW5CL37LHAG66BGDO3J5RQVIQSOIV33X7I2CHOC4N3MEAO2I",
+      "exists": true,
+      "balances": [
+        {
+          "asset": "XLM",
+          "balance": "19999.9998100"
+        }
+      ],
+      "data": {
+        "kooptrust.anchor.v1": "AQIW9VI2s+UDpiVhcpz8d9Y/1KWpAve1uBOvl/xWeiU="
+      }
+    },
+    {
+      "id": "GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+      "explorer": "https://stellar.expert/explorer/testnet/account/GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+      "exists": true,
+      "balances": [
+        {
+          "asset": "XLM",
+          "balance": "19999.9999500"
+        }
+      ],
+      "data": {}
+    },
+    {
+      "id": "GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+      "explorer": "https://stellar.expert/explorer/testnet/account/GBKQ6VW53SZHZYJSM4QUNPQJRDQQ2VIHF6SDNUK7BY3TZ5S3IFO7P4QT",
+      "exists": true,
+      "balances": [
+        {
+          "asset": "KTUSD:GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "balance": "303.3720929"
+        },
+        {
+          "asset": "XLM",
+          "balance": "9994.9999300"
+        }
+      ],
+      "data": {}
+    },
+    {
+      "id": "GDOKBWTDK47YBVQJ3VYBKD4K23WGLJ56FQM6KXMQXWHMNPH7F64NAYOI",
+      "explorer": "https://stellar.expert/explorer/testnet/account/GDOKBWTDK47YBVQJ3VYBKD4K23WGLJ56FQM6KXMQXWHMNPH7F64NAYOI",
+      "exists": true,
+      "balances": [
+        {
+          "asset": "KTUSD:GAE5AFROYDWOTEXP7FBQY7VWSWQTQ4H3ZWR6HX5SMUTT35CTBG3ARVMN",
+          "balance": "23.1782945"
+        },
+        {
+          "asset": "XLM",
+          "balance": "9999.9999800"
+        }
+      ],
+      "data": {}
+    }
+  ]
+}

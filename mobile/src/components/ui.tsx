@@ -145,11 +145,12 @@ export function Alert({ tone = 'info', children, icon = true }: { tone?: 'ok' | 
 }
 
 /** Verified-record seal: three states, always colour + words + icon. */
-export function Seal({ status, anchoredAt, onPress, mini = false }: { status: AnchorStatus; anchoredAt?: string | null; onPress?: () => void; mini?: boolean }) {
+export function Seal({ status, anchoredAt, onPress, mini = false }: { status: AnchorStatus | 'MISMATCH'; anchoredAt?: string | null; onPress?: () => void; mini?: boolean }) {
   const m = {
     ANCHORED: { bg: c.mint, fg: c.okFg, border: c.emerald, dashed: false, icon: 'shield' as const, title: 'Verified record · Anchored', sub: anchoredAt ? `Sealed ${anchoredAt}` : 'Sealed on a public ledger', short: 'Anchored' },
     PENDING: { bg: '#FDF8EC', fg: c.warnFg, border: c.warnLine, dashed: true, icon: 'clock' as const, title: 'On-chain pending', sub: 'Usually sealed within a minute', short: 'Pending' },
     FAILED: { bg: c.errBg, fg: c.errFg, border: c.errLine, dashed: false, icon: 'alert' as const, title: 'Anchor failed · retrying', sub: 'Your money is safe; only the seal is delayed', short: 'Delayed' },
+    MISMATCH: { bg: c.errBg, fg: c.errFg, border: c.errLine, dashed: false, icon: 'alert' as const, title: 'Does not match its seal', sub: 'Changed after it was sealed', short: 'Mismatch' },
   }[status] ?? { bg: '#FDF8EC', fg: c.warnFg, border: c.warnLine, dashed: true, icon: 'clock' as const, title: 'On-chain pending', sub: '', short: 'Pending' };
   if (mini) return <View style={[s.sealMini, { backgroundColor: m.bg, borderColor: m.border }]}><Icon name={m.icon} size={13} color={m.fg} /><Text style={[s.sealMiniText, { color: m.fg }]}>{m.short}</Text></View>;
   return (

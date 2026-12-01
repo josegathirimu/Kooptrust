@@ -1,9 +1,13 @@
 # Demo video - recording script
 
+> **A captioned video already exists** (`KoopTrust-demo.mp4`, 5 min 11 s, in the evidence package). It was assembled
+> from the real screens on 30 November 2026; its timestamps are the ones in [SUBMISSION.md](SUBMISSION.md).
+> Use this script for a live demonstration, or to record a narrated version on a physical phone.
+
 Target length **about 5 minutes**. Record the screen (admin web in a browser) and the phone (Android screen
 mirroring, for example `scrcpy`, or the emulator) side by side or one after the other. Speak plainly: the
-reviewer may not be technical. The timestamps match the links in [SUBMISSION.md](SUBMISSION.md); if your cut
-runs longer, update them there.
+reviewer may not be technical. If you replace
+the existing video, update the timestamps in [SUBMISSION.md](SUBMISSION.md).
 
 ## Before you press record
 
@@ -89,5 +93,5 @@ Show the repository page briefly: README, `docs/`.
 ## After recording
 
 - Save the screenshots above into `docs/evidence/screenshots/` with those exact names.
-- Upload the video (YouTube *unlisted*, Loom or Google Drive with link access) and replace `VIDEO_URL` in
-  [SUBMISSION.md](SUBMISSION.md). Replace `REPO_URL` once the repository is online.
+- Upload the video (YouTube *unlisted*, Loom or Google Drive with link access) and put the link
+  in the first table of [SUBMISSION.md](SUBMISSION.md).

@@ -8,7 +8,7 @@ This repository holds the work for the Instawards Statement of Work (30-day spri
 |---|---|---|
 | **1. Anchoring and verification** | Every posted ledger transaction is hashed (versioned canonical event), batched into a Merkle tree per cooperative, and the 32-byte root is anchored on Stellar testnet. The transaction reference is stored. A verification routine detects any change to the source record. Personal data stays off-chain. | API `src/audit/`, admin web *On-chain audit* and *Journal*, mobile *Receipt → Verify*, public *Verify a receipt* |
 | **2. Test-asset payment flow** | A member pays a contribution or loan repayment from the **mobile app** with a Stellar testnet asset. Payment instructions, status tracking, testnet confirmation handling, mapping to exactly one ledger entry, duplicate-event protection and explicit failure states. | Mobile app `mobile/`, API `src/payments/`, admin web *Payments log* |
-| **3. Evidence and handover** | **Reviewer index: [docs/SUBMISSION.md](docs/SUBMISSION.md)**. Setup guide (this file), [demo script](docs/DEMO-SCRIPT.md), [architecture](docs/ARCHITECTURE.md), [test results](docs/TEST-RESULTS.md), [live testnet evidence](docs/EVIDENCE.md), [limitations and next phase](docs/LIMITATIONS.md) | `docs/` |
+| **3. Evidence and handover** | **Reviewer index: [docs/SUBMISSION.md](docs/SUBMISSION.md)**. Setup guide (this file), [demo script](docs/DEMO-SCRIPT.md), [architecture](docs/ARCHITECTURE.md), [test results](docs/TEST-RESULTS.md), [live testnet evidence](docs/EVIDENCE.md) and [app run](docs/EVIDENCE-APP-RUN.md), [SOW cross-check](docs/SOW-COMPLIANCE.md), [limitations and next phase](docs/LIMITATIONS.md) | `docs/` |
 
 > **Stellar testnet.** The SOW limits this phase to testnet: no mainnet, no real money, no live fiat provider.
 > The on/off-ramp is a labelled simulation behind a provider interface. Everything else (ledger, sign-in,
@@ -54,7 +54,7 @@ Open that file to sign in.
 |---|---|
 | `npm test` | 47 automated tests against PostgreSQL (no network): hashing, tamper detection, idempotency, concurrency, duplicate events, every payment failure state, sign-in, roles, tenant isolation |
 | `npm run e2e:testnet` | With the server running, drives staff and a mobile-style member through the whole flow on **live testnet** and rewrites `docs/EVIDENCE.md` |
-| `npm run evidence:snapshot` | Right after `e2e:testnet`: saves a signed copy of every testnet transaction cited in `docs/EVIDENCE.md` to `docs/evidence/`, so the evidence survives a testnet reset |
+| `npm run evidence:snapshot` | Right after `e2e:testnet`: saves a signed copy of every testnet transaction cited in `docs/EVIDENCE.md` and `docs/EVIDENCE-APP-RUN.md` to `docs/evidence/`, so the evidence survives a testnet reset |
 | `npm run evidence:verify` | Checks that saved copy offline (transaction hash, signature, memo, anchored root); needs no network |
 | `npm run db:reset` | Recreates the application database (new sign-in details on next start) |
 | `npm run db:stop` | Stops the local PostgreSQL |
@@ -78,6 +78,8 @@ npm run mobile:reverse        # adb reverse tcp:4100 and tcp:8081
 
 Then in the app: **I have an invitation** → pick the country → enter a member's phone number and invitation
 code from `data/initial-credentials.txt` → choose a 6-digit PIN.
+
+Mobile tests: `cd mobile && npm test`.
 
 A debug APK is written to `mobile/android/app/build/outputs/apk/debug/app-debug.apk`.
 Details and the release checklist are in [mobile/README.md](mobile/README.md).

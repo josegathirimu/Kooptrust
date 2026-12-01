@@ -30,5 +30,8 @@
 ## Things a reviewer should know
 
 - **Stellar testnet resets** from time to time. After a reset, old explorer links stop working and the testnet accounts disappear: delete `data/testnet-accounts.json`, restart the server, and run `npm run e2e:testnet` to regenerate accounts and evidence. Member wallets must be set up again in the app.
+- The evidence run of 30 November used the debug Android build on an emulator (Android 36, Android TV system image at a phone size). A full payment on a physical phone is not part of the recorded evidence.
+- The mobile tests cover start-up and the wallet code; the payment screens are covered by the recorded run, not by automated UI tests.
+- Stellar Expert shows memos in base64. [EVIDENCE-APP-RUN.md](EVIDENCE-APP-RUN.md) lists the equivalents.
 - The mobile debug build reaches the API through `adb reverse`. A release build needs the API on an HTTPS host (see `mobile/README.md`).
 - The seeded people, phone numbers and cooperatives are fictional.

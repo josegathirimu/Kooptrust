@@ -1,5 +1,5 @@
 // npm run evidence:snapshot
-// Saves a copy of every Stellar testnet transaction cited in docs/EVIDENCE.md, straight from Horizon,
+// Saves a copy of every Stellar testnet transaction cited in docs/EVIDENCE.md and docs/EVIDENCE-APP-RUN.md, straight from Horizon,
 // into docs/evidence/testnet-snapshot.json (+ a readable summary in docs/evidence/TESTNET-SNAPSHOT.md).
 //
 // Why: Stellar TESTNET is reset from time to time. After a reset the explorer links in EVIDENCE.md stop
@@ -11,10 +11,13 @@ import path from 'node:path';
 import { config } from '../src/config.js';
 
 const evidencePath = path.join(config.root, 'docs', 'EVIDENCE.md');
+const appRunPath = path.join(config.root, 'docs', 'EVIDENCE-APP-RUN.md');   // the run through the screens, if present
 const outDir = path.join(config.root, 'docs', 'evidence');
 const horizon = config.stellar.horizonUrl.replace(/\/$/, '');
 
-const md = fs.readFileSync(evidencePath, 'utf8');
+const scripted = fs.readFileSync(evidencePath, 'utf8');
+const appRun = fs.existsSync(appRunPath) ? fs.readFileSync(appRunPath, 'utf8').replace(/^## (Deliverable \d).*$/gm, '## App run, $1') : '';
+const md = `${scripted}\n${appRun}`;
 
 // Collect each transaction hash with the check(s) that cite it.
 const txs = new Map();
@@ -76,14 +79,14 @@ const memo = (t) => (t.memo_type === 'hash' ? `hash \`${Buffer.from(t.memo, 'bas
 const rows = out.transactions.map((t) => `| [\`${t.hash.slice(0, 12)}…\`](${t.explorer}) | ${t.ledger} | ${t.created_at} | ${t.successful ? 'yes' : 'no'} | ${memo(t)} | ${t.operations.map((o) => o.type).join(', ')} | ${t.citedBy.join('<br>')} |`);
 fs.writeFileSync(path.join(outDir, 'TESTNET-SNAPSHOT.md'), `# Testnet snapshot
 
-> **STELLAR TESTNET.** Copied from Horizon (\`${horizon}\`) on ${out.snapshotAt}, for the evidence run of ${generated ?? 'unknown date'}.
+> **STELLAR TESTNET.** Copied from Horizon (\`${horizon}\`) on ${out.snapshotAt}, for the scripted run of ${generated ?? 'unknown date'}${appRun ? ' (EVIDENCE.md) and the app run (EVIDENCE-APP-RUN.md)' : ''}.
 > Full records, including the signed transaction envelopes, are in [testnet-snapshot.json](testnet-snapshot.json).
 > If testnet has been reset and the links below no longer open, run \`npm run evidence:verify\`: it checks the
 > saved envelopes offline (transaction hash, signature, memo) without needing the network.
 
 **${out.transactions.length} transactions saved${out.missing.length ? `, ${out.missing.length} missing` : ''}.**
 
-| Transaction | Ledger | Time (UTC) | Successful | Memo | Operations | Cited by (docs/EVIDENCE.md) |
+| Transaction | Ledger | Time (UTC) | Successful | Memo | Operations | Cited by |
 |---|---|---|---|---|---|---|
 ${rows.join('\n')}
 `);
