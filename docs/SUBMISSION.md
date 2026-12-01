@@ -15,7 +15,7 @@
 There are two sets of live testnet evidence:
 
 - **Scripted run, 22 November** ([EVIDENCE.md](EVIDENCE.md)): 31 of 31 checks through the API, including a loan repayment, duplicate events and every failure case.
-- **App run, 30 November** ([EVIDENCE-APP-RUN.md](EVIDENCE-APP-RUN.md)): the same flows through the admin web and the Android member app (on an emulator). This is what the video and screenshots show.
+- **App run, 30 November** ([EVIDENCE-APP-RUN.md](EVIDENCE-APP-RUN.md)): sealing a record, detecting an edit, and paying a contribution, through the admin web and the Android member app (on an emulator). The loan repayment and failure cases were not repeated. This is what the video and screenshots show.
 
 > **Before you open the links.** Stellar testnet is wiped from time to time. If an explorer link says
 > "not found", the network was reset; it does not mean the evidence was invented. A signed copy of every
