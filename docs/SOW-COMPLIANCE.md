@@ -20,7 +20,7 @@ The Ambassador Chapter Lead makes the formal assessment in SOW section 6.2; this
 | 2.6 | Basic duplicate-event protection | Met | EVIDENCE.md D2 check 7; [2 duplicates ignored](evidence/screenshots/d2-6-payments-log.png); 3 DUPLICATE tests |
 | 2.7 | Failure-state handling | Met | EVIDENCE.md D2 checks 10-17: underpaid, wrong asset, expired, late, unmatched, invalid reference, failed |
 | 3.1 | Demonstrate both flows end to end | Met | [EVIDENCE-APP-RUN.md](EVIDENCE-APP-RUN.md), demo video |
-| 3.2 | Source repository or relevant code changes | **Action needed** | Complete in git; the builder still has to push it and add the link |
+| 3.2 | Source repository or relevant code changes | Met | [github.com/josegathirimu/Kooptrust](https://github.com/josegathirimu/Kooptrust) |
 | 3.3 | Setup instructions | Met | [README.md](../README.md). A clean copy was installed and its 47 server tests run on 30 November (same computer and PostgreSQL) |
 | 3.4 | Architecture notes | Met | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | 3.5 | Test results | Met | [TEST-RESULTS.md](TEST-RESULTS.md) |
@@ -35,7 +35,7 @@ The Ambassador Chapter Lead makes the formal assessment in SOW section 6.2; this
 | 2. Record anchoring and verification | Hashing, anchoring, verification, change-detection tests | Met: `src/audit/`, `test/d1-anchoring.test.js` |
 | 3. Contribution and repayment workflow | Instructions, status, validation, ledger mapping | Met: `src/payments/`, `mobile/` |
 | 4. Reconciliation, duplicates, error handling | Duplicates, invalid references, failed or delayed, mismatches | Met: `src/payments/processor.js`, `test/d2-payments.test.js` |
-| 5. Testing, documentation, demonstration | Tests, guides, transaction evidence, screenshots, demo | Met, apart from publishing the two links above |
+| 5. Testing, documentation, demonstration | Tests, guides, transaction evidence, screenshots, demo | Met, apart from publishing the video link above |
 
 ## Section 5.1 - Weekly outputs
 
@@ -44,9 +44,9 @@ The Ambassador Chapter Lead makes the formal assessment in SOW section 6.2; this
 | 1 | Testnet connection, documented proof format, first anchored proof | Met |
 | 2 | Proof and verification module; a trackable test payment | Met |
 | 3 | Payment-to-ledger mapping; success and failure cases; labelled mock ramp | Met |
-| 4 | Testnet MVP, evidence package, handover, limitations and follow-up list | Met, apart from publishing the two links above |
+| 4 | Testnet MVP, evidence package, handover, limitations and follow-up list | Met, apart from publishing the video link above |
 
-The git history holds one commit, dated 30 November, so it does not show week-by-week progress. The dated
+The code was committed in one piece on 30 November and the evidence on 1 December, so the git history does not show week-by-week progress. The dated
 testnet transactions (22 and 30 November) are the independent record of when things were working.
 
 ## Out of scope - confirmed not included
